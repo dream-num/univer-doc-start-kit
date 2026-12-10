@@ -1,52 +1,20 @@
-import { demos } from "./demos";
-
 import "./style.css";
+import { setupToolbar } from "./setup-toolbar";
+import { setupUniver } from "./setup-univer";
 
-function createElement<K extends keyof HTMLElementTagNameMap>(
-  tagName: K,
-  className?: string,
-  textContent?: string,
-) {
-  const element = document.createElement(tagName);
+async function main() {
+  const { univerAPI } = await setupUniver();
 
-  if (className) element.className = className;
+  // test on dev
+  window.univerAPI = univerAPI;
 
-  if (textContent) element.textContent = textContent;
-
-  return element;
+  let toolbarInitialized = false;
+  univerAPI.addEvent(univerAPI.Event.LifeCycleChanged, ({ stage }) => {
+    if (!toolbarInitialized && stage >= univerAPI.Enum.LifecycleStages.Rendered) {
+      toolbarInitialized = true;
+      setupToolbar(univerAPI);
+    }
+  });
 }
 
-function renderDemoGroup(title: string, type: "esm" | "umd") {
-  const $section = createElement("section", "demo-section");
-  const $title = createElement("h2", undefined, title);
-  const $list = createElement("ul", "directory-list");
-
-  for (const demo of demos.filter((item) => item.type === type)) {
-    const $item = createElement("li", "directory-item");
-    const $link = createElement("a", "directory-link", demo.title);
-
-    $link.href = demo.href;
-    $item.appendChild($link);
-    $list.appendChild($item);
-  }
-
-  $section.append($title, $list);
-  return $section;
-}
-
-function main() {
-  const $app = document.getElementById("app");
-  if (!$app) throw new Error("Missing #app element");
-
-  document.title = "Examples";
-
-  const $page = createElement("main", "entry-page");
-  const $content = createElement("section", "entry-content");
-  const $title = createElement("h1", undefined, "Examples");
-
-  $content.append($title, renderDemoGroup("esm", "esm"), renderDemoGroup("umd", "umd"));
-  $page.appendChild($content);
-  $app.replaceChildren($page);
-}
-
-main();
+main().catch(console.error);
