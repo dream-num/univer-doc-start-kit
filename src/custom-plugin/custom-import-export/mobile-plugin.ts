@@ -1,3 +1,4 @@
+import "./style.css";
 import type { ICustomImportExportConfig } from "./plugin";
 import { UniverDocsExchangeClientPlugin } from "@univerjs-pro/docs-exchange-client";
 import {

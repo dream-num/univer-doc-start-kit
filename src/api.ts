@@ -1,3 +1,4 @@
+import { ExchangeDocType } from "@univerjs-pro/exchange-client";
 import { UniverInstanceType } from "@univerjs/core";
 import type { FUniver } from "@univerjs/core/facade";
 
@@ -115,7 +116,9 @@ export function setupUploadFileToUnitId($toolbar: HTMLElement, univerAPI: FUnive
       const file = (event.target as HTMLInputElement).files?.[0];
       if (!file) return;
 
-      const unitId = await univerAPI.importDocToUnitIdAsync(file);
+      const unitId = await univerAPI.importDocToUnitIdAsync(file, {
+        docType: ExchangeDocType.TRADITIONAL,
+      });
 
       if (!unitId) return;
 
@@ -152,7 +155,9 @@ export function setupUploadFileToSnapshot($toolbar: HTMLElement, univerAPI: FUni
       const file = (event.target as HTMLInputElement).files?.[0];
       if (!file) return;
 
-      const snapshot = await univerAPI.importDocToSnapshotAsync(file);
+      const snapshot = await univerAPI.importDocToSnapshotAsync(file, {
+        docType: ExchangeDocType.TRADITIONAL,
+      });
 
       if (!snapshot) return;
 

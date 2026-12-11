@@ -1,3 +1,4 @@
+import "./style.css";
 import type { MenuConfig } from "@univerjs/ui";
 import { UniverDocsExchangeClientPlugin } from "@univerjs-pro/docs-exchange-client";
 import {
